@@ -19,6 +19,9 @@ app = Flask(__name__)
 # Register centralized log collection API
 app.register_blueprint(log_api)
 
+# Initialize database for local and hosted execution
+initialize_database()
+
 
 # Main dashboard
 @app.route("/")
@@ -52,7 +55,6 @@ def export_logs():
     output = io.StringIO()
     writer = csv.writer(output)
 
-    # CSV column headings
     writer.writerow([
         "ID",
         "Timestamp",
@@ -62,7 +64,6 @@ def export_logs():
         "Error Detected"
     ])
 
-    # Write log records
     for log in logs:
         writer.writerow([
             log["id"],
@@ -83,10 +84,8 @@ def export_logs():
     )
 
 
-# Start application
+# Start application locally
 if __name__ == "__main__":
-    initialize_database()
-
     print("LogSphere Monitoring System Started")
     print("Dashboard: http://127.0.0.1:5000")
 
